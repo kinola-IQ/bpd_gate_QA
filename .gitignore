@@ -1,3 +1,7 @@
 /venv
 /saved_models
 /__pycache__/*
+/.venv-fixture/*
+/outputs/*
+reports/*
+reports

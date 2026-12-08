@@ -88,13 +88,15 @@ jobs:
       issues: write
     steps:
       - uses: actions/github-script@v7
+        env:
+          REASON: ${{ needs.model-gate.outputs.reason }}
         with:
           script: |
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: '[Fixture] Model Gate BLOCK routing test',
-              body: `Synthetic fixture test blocked as expected.\n\nReason:\n${{ needs.model-gate.outputs.reason }}`
+              body: `Synthetic fixture test blocked as expected.\n\nReason:\n${process.env.REASON}`
             })
       - name: Fail pipeline (expected)
         run: |

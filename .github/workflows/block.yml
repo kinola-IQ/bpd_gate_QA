@@ -1,10 +1,9 @@
 name: Model Governance Gate (BLOCK)
 # FIX pass.yml and review.yml were both named "Model Governance Gate2",
 # so their runs were indistinguishable in the Actions tab. 
+# Manual only: these are scenario demos, and block.yml is designed to fail,
+# so running them on every push left main red and opened an issue each time.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -169,14 +168,19 @@ jobs:
 
     steps:
       - name: Fail Pipeline
+        # Reason is passed via env, not inlined, so quotes/backticks in it can't break or inject into the script.
+        env:
+          REASON: ${{ needs.model-gate.outputs.reason }}
         run: |
           echo "MODEL RELEASE BLOCKED"
-          echo "${{ needs.model-gate.outputs.reason }}"
+          echo "$REASON"
           exit 1
 
       - name: Notify User
         if: always()
         uses: actions/github-script@v7
+        env:
+          REASON: ${{ needs.model-gate.outputs.reason }}
         with:
           script: |
             await github.rest.issues.create({
@@ -187,6 +191,6 @@ jobs:
               Deployment blocked by Model Gate.
 
               Reason:
-              ${{ needs.model-gate.outputs.reason }}
+              ${process.env.REASON}
               `
             })

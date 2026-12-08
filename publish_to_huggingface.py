@@ -14,7 +14,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 
-MODEL_FILE = "model_params.pkl"
+MODEL_FILE = os.getenv("MODEL_FILE", "model_params.pkl")
 
 
 def main() -> None:
