@@ -1,12 +1,8 @@
-# Count Python scripts
+# Exclude all files from language statistics
+* linguist-detectable=false
+
+# Include Python scripts
 *.py linguist-detectable=true
 
-# Count Jupyter notebooks as Python
-*.ipynb linguist-language=Python
-
-# Exclude HTML
-*.html linguist-detectable=false
-
-# Exclude other languages
-*.js linguist-detectable=false
-*.css linguist-detectable=false
+# Include Jupyter notebooks and classify them as Python
+*.ipynb linguist-detectable=true linguist-language=Python
